@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.armeria.controller.MainController"
+      spacing="12" prefWidth="1050" prefHeight="520"
+      style="-fx-font-size: 13px; -fx-background-color: #f7f9fb;">
+    <padding>
+        <Insets top="18" right="20" bottom="18" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Registro de inventario — Armería TactiSur"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Bóveda Admin" onAction="#onAbrirBovedaAdmin"
+                style="-fx-background-color: #1e293b; -fx-text-fill: #fbbf24; -fx-font-weight: bold; -fx-border-color: #f59e0b; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Buscar (Serie / RUT / Cliente):"/>
+        <TextField fx:id="txtBuscar" prefWidth="280" promptText="Ej: ARM-1024 o 18456123-4"/>
+        <Label text="Filtrar por tipo:"/>
+        <ComboBox fx:id="cbFiltroTipo" prefWidth="170"/>
+    </HBox>
+
+    <TableView fx:id="tablaArmas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colSerie" text="N° Serie" prefWidth="100"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
+            <TableColumn fx:id="colCalibre" text="Calibre" prefWidth="90"/>
+            <TableColumn fx:id="colDetalle" text="Detalle técnico" prefWidth="195"/>
+            <TableColumn fx:id="colPapeles" text="Documentación" prefWidth="115"/>
+            <TableColumn fx:id="colCliente" text="Cliente asociado" prefWidth="185"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+            <TableColumn fx:id="colPrecio" text="Precio final" prefWidth="105" style="-fx-alignment: CENTER-RIGHT;"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Agregar" prefWidth="100" onAction="#onAgregar"
+                style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Editar" prefWidth="100" onAction="#onEditar"
+                style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Avanzar estado" prefWidth="125" onAction="#onAvanzarEstado"
+                style="-fx-background-color: #455a64; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Eliminar" prefWidth="100" onAction="#onEliminar"
+                style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblTotal" text="Total registradas: 0" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
+        <Label text="|"/>
+        <Label fx:id="lblValorTotal" text="Valor total: $0" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="22" wrapText="true"/>
+</VBox>
